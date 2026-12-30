@@ -154,7 +154,7 @@ fn basic_info<T: Term + Clone>(graph: &G, subj: T) -> Option<BasicInfo> {
 
     let result = get_result(graph, subj);
 
-    let to_skip = "https://w3id.org/jelly/dev/tests/rdf/from_jelly/".len();
+    let to_skip = "https://w3id.org/jelly/dev/tests/rdf/v1_1/from_jelly/".len();
     let (ns, id) = subject[to_skip..]
         .split_once('/')
         .expect("two parts split by /");
@@ -205,7 +205,7 @@ fn negative(graph: &G) -> Vec<BasicInfo> {
 
 fn setup_from_jelly_tests() {
     let out_dir = PathBuf::from(env::var("OUT_DIR").unwrap());
-    let path = path::absolute("./proto/test/rdf/from_jelly/manifest.ttl").unwrap();
+    let path = path::absolute("./proto/test/rdf/v1_1/from_jelly/manifest.ttl").unwrap();
     let location = path.to_str().unwrap();
 
     println!("cargo:warning=Location {}", location);
